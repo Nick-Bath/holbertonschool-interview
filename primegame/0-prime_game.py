@@ -1,83 +1,39 @@
 #!/usr/bin/python3
-
-
 """Prime number game"""
 
 
-def isWinner(x: int, nums: list) -> str:
-    """Runs gameloop for Prime Game"""
-    round = 0
-
-    mariaPoints = 0
-    benPoints = 0
-    mariaTurn = True
-
-    roundStart = False
-
-    while round < x:
-        #game setup logic
-        if not roundStart:
-            n = nums[round]
-        
-            if n in nums:
-                gameList = []
-                for x in range(1, n + 1):
-                    gameList.append(x)
-                    roundStart = True
-                if len(gameList) == 1:
-                    benPoints += 1
-                    break
-            else:
-                n = int(input())
-
-        if roundStart:
-            #round logic
-            guess = int(input())
-            if guess in gameList:
-                if isPrime(guess):
-                    for num in gameList:
-                        if num % guess == 0:
-                            gameList.remove(num)
-                            #check if their are remaining prime numbers in gamelist
-                            primesLeft = []
-                            for num in gameList:
-                                if isPrime(num):
-                                    primesLeft.append(True)
-                                else:
-                                    primesLeft.append(False)
-                            #go to next turn or award points
-                            if True in primesLeft:
-                                if mariaTurn:
-                                    mariaTurn = False
-                                else:
-                                    mariaTurn = True
-                                continue
-                            else:
-                                if mariaTurn:
-                                    mariaPoints += 1
-                                    round += 1
-                                    roundStart = False
-                                else:
-                                    benPoints += 1
-                                    round += 1
-                                    roundStart = False
-
-    if mariaPoints == benPoints:
+def isWinner(x, nums):
+    """Returns the name of the player who won the most rounds, or None."""
+    if x < 1 or not nums:
         return None
-    elif mariaPoints > benPoints:
+
+    max_n = max(nums)
+
+    # Sieve of Eratosthenes
+    sieve = [True] * (max_n + 1)
+    sieve[0] = False
+    if max_n >= 1:
+        sieve[1] = False
+    for i in range(2, int(max_n ** 0.5) + 1):
+        if sieve[i]:
+            for j in range(i * i, max_n + 1, i):
+                sieve[j] = False
+
+    # prime_count[n] is the number of primes from 1 to n
+    prime_count = [0] * (max_n + 1)
+    for i in range(1, max_n + 1):
+        prime_count[i] = prime_count[i - 1] + (1 if sieve[i] else 0)
+
+    maria = 0
+    ben = 0
+    for n in nums[:x]:
+        if prime_count[n] % 2 == 1:
+            maria += 1
+        else:
+            ben += 1
+
+    if maria > ben:
         return "Maria"
-    else:
+    if ben > maria:
         return "Ben"
-
-
-def isPrime(n: int) -> bool:
-    """Returns True if n is a prime number else False"""
-    if n <= 1:
-        return False
-    
-    # Check for factors from 2 up to the square root of n
-    for i in range(2, int(n ** 0.5) + 1):
-        if n % i == 0:
-            return False
-            
-    return True
+    return None
