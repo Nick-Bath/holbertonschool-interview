@@ -26,7 +26,6 @@ def isWinner(x: int, nums: list) -> str:
                     roundStart = True
                 if len(gameList) == 1:
                     benPoints += 1
-                    print(f"Round Over - Maria Points: {mariaPoints} / Ben Points: {benPoints}")
                     break
             else:
                 n = int(input("Please select a number in the list: "))
@@ -63,7 +62,6 @@ def isWinner(x: int, nums: list) -> str:
                                     benPoints += 1
                                     round += 1
                                     roundStart = False
-                                print(f"Round Over - Maria Points: {mariaPoints} / Ben Points: {benPoints}")
 
             else:
                 print("Select a valid prime: ")
@@ -76,7 +74,7 @@ def isWinner(x: int, nums: list) -> str:
         return "Ben"
 
 
-def isPrime(n: int):
+def isPrime(n: int) -> bool:
     """Returns True if n is a prime number else False"""
     if n <= 1:
         return False
