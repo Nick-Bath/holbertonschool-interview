@@ -28,12 +28,11 @@ def isWinner(x: int, nums: list) -> str:
                     benPoints += 1
                     break
             else:
-                n = int(input("Please select a number in the list: "))
+                n = int(input())
 
         if roundStart:
             #round logic
-            print(gameList)
-            guess = int(input("Select a prime: "))
+            guess = int(input())
             if guess in gameList:
                 if isPrime(guess):
                     for num in gameList:
@@ -62,9 +61,6 @@ def isWinner(x: int, nums: list) -> str:
                                     benPoints += 1
                                     round += 1
                                     roundStart = False
-
-            else:
-                print("Select a valid prime: ")
 
     if mariaPoints == benPoints:
         return None
